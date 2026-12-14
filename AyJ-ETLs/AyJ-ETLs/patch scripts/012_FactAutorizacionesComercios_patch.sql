@@ -8,3 +8,7 @@ ADD Descuento numeric(14,2),
 	Cuotas numeric(10,0),
 	Cod_Promocion numeric(10,0)
 GO
+
+ALTER TABLE FactAutorizacionesComercios
+ADD Fecha_Autorizacion int
+GO
