@@ -12,3 +12,10 @@ GO
 ALTER TABLE FactAutorizacionesComercios
 ADD Fecha_Autorizacion int
 GO
+
+ALTER TABLE FactAutorizacionesComercios DROP COLUMN Total_Iva
+GO
+
+ALTER TABLE FactAutorizacionesComercios
+ADD IVA_Arancel numeric(14,2)
+GO

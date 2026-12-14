@@ -12,8 +12,8 @@
   DTS:ObjectName="CargaFacts"
   DTS:PackageType="5"
   DTS:ProtectionLevel="2"
-  DTS:VersionBuild="432"
-  DTS:VersionGUID="{FAD1E146-1B3F-4672-9BDD-B8D582760EFB}">
+  DTS:VersionBuild="434"
+  DTS:VersionGUID="{0C2A9335-5292-47BB-A5F9-A7169F950561}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -21283,14 +21283,6 @@ WHERE ID_DEBITOS_CREDITOS NOT IN(150, 302, 361, 382)</property>
                           externalMetadataColumnId="Package\DW\FactAutorizacionesComercios\FactAutorizacionesComercios.Inputs[OLE DB Destination Input].ExternalColumns[Arancel]"
                           lineageId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].Columns[Arancel]" />
                         <inputColumn
-                          refId="Package\DW\FactAutorizacionesComercios\FactAutorizacionesComercios.Inputs[OLE DB Destination Input].Columns[Total_Iva]"
-                          cachedDataType="numeric"
-                          cachedName="Total_Iva"
-                          cachedPrecision="14"
-                          cachedScale="2"
-                          externalMetadataColumnId="Package\DW\FactAutorizacionesComercios\FactAutorizacionesComercios.Inputs[OLE DB Destination Input].ExternalColumns[Total_Iva]"
-                          lineageId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].Columns[Total_Iva]" />
-                        <inputColumn
                           refId="Package\DW\FactAutorizacionesComercios\FactAutorizacionesComercios.Inputs[OLE DB Destination Input].Columns[Acuerdo]"
                           cachedDataType="numeric"
                           cachedName="Acuerdo"
@@ -21336,6 +21328,14 @@ WHERE ID_DEBITOS_CREDITOS NOT IN(150, 302, 361, 382)</property>
                           cachedName="Fecha_Autorizacion"
                           externalMetadataColumnId="Package\DW\FactAutorizacionesComercios\FactAutorizacionesComercios.Inputs[OLE DB Destination Input].ExternalColumns[Fecha_Autorizacion]"
                           lineageId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].Columns[Fecha_Autorizacion]" />
+                        <inputColumn
+                          refId="Package\DW\FactAutorizacionesComercios\FactAutorizacionesComercios.Inputs[OLE DB Destination Input].Columns[Iva_Arancel]"
+                          cachedDataType="numeric"
+                          cachedName="Iva_Arancel"
+                          cachedPrecision="14"
+                          cachedScale="2"
+                          externalMetadataColumnId="Package\DW\FactAutorizacionesComercios\FactAutorizacionesComercios.Inputs[OLE DB Destination Input].ExternalColumns[IVA_Arancel]"
+                          lineageId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].Columns[Iva_Arancel]" />
                       </inputColumns>
                       <externalMetadataColumns
                         isUsed="True">
@@ -21402,12 +21402,6 @@ WHERE ID_DEBITOS_CREDITOS NOT IN(150, 302, 361, 382)</property>
                           precision="14"
                           scale="2" />
                         <externalMetadataColumn
-                          refId="Package\DW\FactAutorizacionesComercios\FactAutorizacionesComercios.Inputs[OLE DB Destination Input].ExternalColumns[Total_Iva]"
-                          dataType="numeric"
-                          name="Total_Iva"
-                          precision="14"
-                          scale="2" />
-                        <externalMetadataColumn
                           refId="Package\DW\FactAutorizacionesComercios\FactAutorizacionesComercios.Inputs[OLE DB Destination Input].ExternalColumns[Acuerdo]"
                           dataType="numeric"
                           name="Acuerdo"
@@ -21439,6 +21433,12 @@ WHERE ID_DEBITOS_CREDITOS NOT IN(150, 302, 361, 382)</property>
                           refId="Package\DW\FactAutorizacionesComercios\FactAutorizacionesComercios.Inputs[OLE DB Destination Input].ExternalColumns[Fecha_Autorizacion]"
                           dataType="i4"
                           name="Fecha_Autorizacion" />
+                        <externalMetadataColumn
+                          refId="Package\DW\FactAutorizacionesComercios\FactAutorizacionesComercios.Inputs[OLE DB Destination Input].ExternalColumns[IVA_Arancel]"
+                          dataType="numeric"
+                          name="IVA_Arancel"
+                          precision="14"
+                          scale="2" />
                       </externalMetadataColumns>
                     </input>
                   </inputs>
@@ -21507,7 +21507,7 @@ WHERE ID_DEBITOS_CREDITOS NOT IN(150, 302, 361, 382)</property>
     TAC.ID_FORMA_PAGO as Cod_Forma_Pago,
 	TAD.TOTAL_DESCUENTO as Descuento,
 	TAC.ARANCEL as Arancel,
-	TAD.TOTAL_IVA as Total_Iva,
+	TAC.IVA_ARANCEL as Iva_Arancel,
 	TAC.ACUERDO as Acuerdo,
 	TAC.PAGO_ANTICIPADO as Pago_Anticipado,
 	TAC.CARGO as Cargos,
@@ -21679,17 +21679,6 @@ LEFT JOIN TARJETAS_AUTORIZACIONES_DETA TAD ON TAC.ID_AUTORIZACION = TAD.ID_AUTOR
                           scale="2"
                           truncationRowDisposition="FailComponent" />
                         <outputColumn
-                          refId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].Columns[Total_Iva]"
-                          dataType="numeric"
-                          errorOrTruncationOperation="Conversion"
-                          errorRowDisposition="FailComponent"
-                          externalMetadataColumnId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].ExternalColumns[Total_Iva]"
-                          lineageId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].Columns[Total_Iva]"
-                          name="Total_Iva"
-                          precision="14"
-                          scale="2"
-                          truncationRowDisposition="FailComponent" />
-                        <outputColumn
                           refId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].Columns[Acuerdo]"
                           dataType="numeric"
                           errorOrTruncationOperation="Conversion"
@@ -21752,6 +21741,17 @@ LEFT JOIN TARJETAS_AUTORIZACIONES_DETA TAD ON TAC.ID_AUTORIZACION = TAD.ID_AUTOR
                           length="10"
                           lineageId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].Columns[Fecha_Autorizacion]"
                           name="Fecha_Autorizacion"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].Columns[Iva_Arancel]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].ExternalColumns[Iva_Arancel]"
+                          lineageId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].Columns[Iva_Arancel]"
+                          name="Iva_Arancel"
+                          precision="14"
+                          scale="2"
                           truncationRowDisposition="FailComponent" />
                       </outputColumns>
                       <externalMetadataColumns
@@ -21823,12 +21823,6 @@ LEFT JOIN TARJETAS_AUTORIZACIONES_DETA TAD ON TAC.ID_AUTORIZACION = TAD.ID_AUTOR
                           precision="14"
                           scale="2" />
                         <externalMetadataColumn
-                          refId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].ExternalColumns[Total_Iva]"
-                          dataType="numeric"
-                          name="Total_Iva"
-                          precision="14"
-                          scale="2" />
-                        <externalMetadataColumn
                           refId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].ExternalColumns[Acuerdo]"
                           dataType="numeric"
                           name="Acuerdo"
@@ -21862,6 +21856,12 @@ LEFT JOIN TARJETAS_AUTORIZACIONES_DETA TAD ON TAC.ID_AUTORIZACION = TAD.ID_AUTOR
                           dataType="str"
                           length="10"
                           name="Fecha_Autorizacion" />
+                        <externalMetadataColumn
+                          refId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Output].ExternalColumns[Iva_Arancel]"
+                          dataType="numeric"
+                          name="Iva_Arancel"
+                          precision="14"
+                          scale="2" />
                       </externalMetadataColumns>
                     </output>
                     <output
@@ -21948,10 +21948,10 @@ LEFT JOIN TARJETAS_AUTORIZACIONES_DETA TAD ON TAC.ID_AUTORIZACION = TAD.ID_AUTOR
                           precision="14"
                           scale="2" />
                         <outputColumn
-                          refId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Error Output].Columns[Total_Iva]"
+                          refId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Error Output].Columns[Iva_Arancel]"
                           dataType="numeric"
-                          lineageId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Error Output].Columns[Total_Iva]"
-                          name="Total_Iva"
+                          lineageId="Package\DW\FactAutorizacionesComercios\Stagging.Outputs[OLE DB Source Error Output].Columns[Iva_Arancel]"
+                          name="Iva_Arancel"
                           precision="14"
                           scale="2" />
                         <outputColumn
@@ -61401,11 +61401,7 @@ FROM SALDOSTARJETAS</property>
     design-time-name="Package\DW\FactDevengamientoPrestamos">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="160.8,41.6"
-          Id="Package\DW\FactDevengamientoPrestamos\Data Conversion"
-          TopLeft="157.999999985099,155.000000014901" />
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="230.4,41.6"
           Id="Package\DW\FactDevengamientoPrestamos\FactDevengamientoPrestamos"
@@ -61414,6 +61410,10 @@ FROM SALDOSTARJETAS</property>
           Size="144,41.6"
           Id="Package\DW\FactDevengamientoPrestamos\AyJ Stagging"
           TopLeft="57,26" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\DW\FactDevengamientoPrestamos\Data Conversion"
+          TopLeft="157.999999985099,155.000000014901" />
         <EdgeLayout
           Id="Package\DW\FactDevengamientoPrestamos.Paths[OLE DB Source Output]"
           TopLeft="129,67.6">
@@ -61445,7 +61445,9 @@ FROM SALDOSTARJETAS</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -61479,7 +61481,9 @@ FROM SALDOSTARJETAS</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
